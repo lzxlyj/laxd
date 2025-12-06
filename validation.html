@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心理测试修复验证</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border-radius: 10px;
+            color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .test-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .test-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .test-button:active {
+            transform: translateY(0);
+        }
+        .results-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .results-section h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .result-pass {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .result-fail {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary.success {
+            background-color: #e8f5e9;
+            border: 2px solid #4caf50;
+        }
+        .summary.failure {
+            background-color: #ffebee;
+            border: 2px solid #f44336;
+        }
+        .summary h2 {
+            margin-top: 0;
+        }
+        .instructions {
+            background: #fff9c4;
+            padding: 15px;
+            border-left: 4px solid #ffeb3b;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        code {
+            background: #f1f1f1;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: Consolas, Monaco, 'Andale Mono', monospace;
+            font-size: 14px;
+        }
+        .key-feature {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .key-feature h4 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>心理测试修复验证工具</h1>
+        <p>验证恋爱心动理想型测试的修复效果</p>
+    </header>
+
+    <div class="instructions">
+        <h3>使用说明</h3>
+        <p>本工具用于验证心理测试修复的有效性，确保多次测试结果的一致性和科学性。主要验证以下内容：</p>
+        <ul>
+            <li>相同答案多次测试结果的一致性</li>
+            <li>伴侣测试中心动指数的确定性计算</li>
+            <li>不同答案集产生不同结果的正确性</li>
+        </ul>
+        <p>点击下方按钮运行测试并查看结果。</p>
+    </div>
+
+    <div class="test-section">
+        <h3>运行测试</h3>
+        <button class="test-button" onclick="runFullTest()">运行完整验证测试</button>
+        <button class="test-button" onclick="clearResults()">清空结果</button>
+    </div>
+
+    <div class="key-feature">
+        <h4>主要修复内容</h4>
+        <ol>
+            <li>修复了应用状态管理问题：将 <code>appState</code> 从常量改为变量，并引入了 <code>initialState</code> 用于完整重置</li>
+            <li>优化了图表实例管理：在创建新图表前正确销毁旧实例，并添加错误处理</li>
+            <li>改进了心动指数计算：从随机生成改为基于用户答案的确定性算法，确保相同答案产生相同结果</li>
+            <li>增强了状态重置逻辑：在 <code>restartTest</code> 和 <code>startTest</code> 函数中使用对象展开运算符完全重置状态</li>
+        </ol>
+    </div>
+
+    <div class="results-section" id="resultsContainer">
+        <h3>验证结果</h3>
+        <p id="resultsSummary">点击上方按钮运行测试...</p>
+        <div id="detailedResults" style="display: none;">
+            <!-- 测试结果将在这里显示 -->
+        </div>
+    </div>
+
+    <script src="test_fix.js"></script>
+    <script>
+        // 扩展验证脚本，在页面上显示结果
+        function runFullTest() {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsSummary = document.getElementById('resultsSummary');
+            const detailedResults = document.getElementById('detailedResults');
+            
+            resultsSummary.innerHTML = '<div style="text-align: center; padding: 20px;"><i>正在运行测试，请稍候...</i></div>';
+            
+            // 使用setTimeout确保UI更新后再执行测试
+            setTimeout(() => {
+                // 运行测试脚本
+                const testResults = runValidationTest();
+                
+                // 更新结果显示
+                let detailedHTML = '';
+                detailedHTML += '<div class="result-item">';
+                detailedHTML += '<span>自我测试结果一致性:</span>';
+                detailedHTML += `<span class="${testResults.consistencyTests.self ? 'result-pass' : 'result-fail'}">`;
+                detailedHTML += testResults.consistencyTests.self ? '✓ 通过' : '✗ 失败';
+                detailedHTML += '</span>';
+                detailedHTML += '</div>';
+                
+                detailedHTML += '<div class="result-item">';
+                detailedHTML += '<span>伴侣测试人格类型一致性:</span>';
+                detailedHTML += `<span class="${testResults.consistencyTests.partnerPersonality ? 'result-pass' : 'result-fail'}">`;
+                detailedHTML += testResults.consistencyTests.partnerPersonality ? '✓ 通过' : '✗ 失败';
+                detailedHTML += '</span>';
+                detailedHTML += '</div>';
+                
+                detailedHTML += '<div class="result-item">';
+                detailedHTML += '<span>伴侣测试心动指数一致性:</span>';
+                detailedHTML += `<span class="${testResults.consistencyTests.partnerScore ? 'result-pass' : 'result-fail'}">`;
+                detailedHTML += testResults.consistencyTests.partnerScore ? '✓ 通过' : '✗ 失败';
+                detailedHTML += '</span>';
+                detailedHTML += '</div>';
+                
+                detailedHTML += '<div class="result-item">';
+                detailedHTML += '<span>不同答案集产生不同结果:</span>';
+                detailedHTML += `<span class="${testResults.variationTest ? 'result-pass' : 'result-fail'}">`;
+                detailedHTML += testResults.variationTest ? '✓ 通过' : '✗ 失败';
+                detailedHTML += '</span>';
+                detailedHTML += '</div>';
+                
+                detailedResults.innerHTML = detailedHTML;
+                detailedResults.style.display = 'block';
+                
+                // 更新总结
+                if (testResults.allTestsPassed) {
+                    resultsSummary.innerHTML = '<div class="summary success"><h2>🎉 修复成功！</h2><p>所有测试用例均已通过验证。心理测试现在可以确保多次测试结果的一致性和科学性。</p></div>';
+                } else {
+                    resultsSummary.innerHTML = '<div class="summary failure"><h2>❌ 需要进一步修复</h2><p>部分测试用例未通过，请检查修复逻辑。</p></div>';
+                }
+            }, 100);
+        }
+        
+        function clearResults() {
+            document.getElementById('resultsSummary').innerHTML = '点击上方按钮运行测试...';
+            document.getElementById('detailedResults').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
